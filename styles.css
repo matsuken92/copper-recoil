@@ -82,6 +82,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .hero__show-date { font: 400 23px var(--serif); }
 .hero__show-date small { margin-left: 5px; font: 400 9px "Helvetica Neue", sans-serif; color: var(--blue); }
 .hero__show-venue { font-size: 10px; color: #c1cada; }
+.hero__show-venue time { white-space: nowrap; }
 .hero__show > span:last-child { margin-left: 15px; color: var(--blue); }
 
 .section-pad { padding: 110px max(var(--pad), calc((100% - 1200px) / 2)); }
@@ -99,6 +100,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .news-item__body > p { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
 .tag { border: 1px solid var(--line); padding: 2px 8px; text-align: center; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
 .news-item h3 { margin: 0; font-size: 14px; line-height: 1.8; font-weight: 400; letter-spacing: .03em; }
+.news-item h3 a span { display: inline-block; }
 .news-item h3 a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .social-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 .social-links a { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 9px 14px; border: 1px solid #8997ae; transition: background .2s, color .2s; }
@@ -116,10 +118,23 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .show-date__month-day { display: flex; gap: 12px; align-items: baseline; }
 .show-date__month-day small { color: var(--blue); font: 400 .8125rem/1.2 "Helvetica Neue", sans-serif; }
 .show-info p { margin: 0; color: #b9c6dc; font-size: 10px; line-height: 1.9; letter-spacing: .07em; }
-.show-info h3 { margin: 7px 0 16px; font: 400 clamp(25px, 2.5vw, 36px)/1.2 var(--serif); letter-spacing: -.01em; }
+.show-info :is(h3, h4) { margin: 7px 0 16px; font: 400 clamp(25px, 2.5vw, 36px)/1.2 var(--serif); letter-spacing: -.01em; }
+.show-info span { white-space: nowrap; }
 .show-info .show-performance { font-size: 14px; color: var(--paper); }
+.show-info .show-lineup { margin-top: 12px; font-size: 12px; letter-spacing: .03em; text-wrap: balance; }
 .show-links { display: flex; flex-direction: column; gap: 12px; }
-.show-links > a { color: var(--blue); gap: 12px; white-space: nowrap; }
+.show-links > a, .show-flyer .text-link { color: var(--blue); gap: 12px; white-space: nowrap; }
+.show-card--next { grid-template-areas: "date info flyer" "date links flyer"; row-gap: 18px; }
+.show-next-date { grid-area: date; }
+.show-next-date .show-date { font-size: 3rem; }
+.show-card--next .show-info { grid-area: info; align-self: end; }
+.show-card--next .show-links { grid-area: links; align-self: start; flex-flow: row wrap; gap: 8px 28px; }
+.show-card--next .show-links > a:first-child { color: var(--paper); }
+.show-flyer { grid-area: flyer; display: grid; width: clamp(145px, 13vw, 180px); }
+.show-flyer img { display: block; width: 100%; height: auto; }
+.past-live { margin-top: clamp(55px, 6vw, 90px); }
+.past-live .section-heading { margin-bottom: 28px; }
+.past-live h3 { margin: 0; font: 400 clamp(36px, 3.6vw, 52px)/1 var(--serif); letter-spacing: -.035em; }
 
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(45px, 8vw, 130px); align-items: center; padding-top: 130px; padding-bottom: 130px; }
 .about__visual { position: relative; min-height: 540px; overflow: hidden; isolation: isolate; padding: 30px; background: var(--indigo); color: var(--paper); }
@@ -206,7 +221,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .hero__show { gap: 16px; }
   .section-pad { padding-top: 85px; padding-bottom: 85px; }
   .news-item { grid-template-columns: 60px 1fr 18px; gap: 20px; }
-  .show-card { gap: 30px; }
+  .show-card { grid-template-columns: 7rem minmax(0, 1fr) max-content; column-gap: 24px; }
+  .show-info .show-performance { letter-spacing: .03em; }
   .about { gap: 45px; }
   .about__visual { min-height: 500px; padding: 24px; }
   .about__caption { flex-direction: column; gap: 3px; }
@@ -262,9 +278,15 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .row-arrow { grid-column: 2; grid-row: 1; justify-self: end; }
   .show-card { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 28px 0; }
   .show-info p { font-size: 9px; letter-spacing: .03em; }
-  .show-info h3 { font-size: 26px; margin-top: 8px; margin-bottom: 12px; }
+  .show-info :is(h3, h4) { font-size: 26px; margin-top: 8px; margin-bottom: 12px; }
   .show-links { width: min(160px, 100%); }
-  .show-links > a { font-size: 10px; }
+  .show-links > a, .show-flyer .text-link { font-size: 10px; }
+  .show-card--next { grid-template-columns: 1fr auto; grid-template-areas: "date date" "info info" "links flyer"; }
+  .show-card--next h3 { font-size: clamp(21px, 6.6vw, 26px); }
+  .show-next-date { display: flex; align-items: center; justify-content: space-between; flex-direction: row-reverse; }
+  .show-next-date .eyebrow { margin: 0; }
+  .show-card--next .show-links { flex-direction: column; align-self: center; }
+  .show-flyer { width: 120px; }
   .about { grid-template-columns: 1fr; gap: 45px; }
   .about__visual { min-height: 0; aspect-ratio: 1.05; }
   .about__caption { flex-direction: row; }
